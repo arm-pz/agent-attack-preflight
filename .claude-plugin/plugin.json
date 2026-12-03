@@ -1,0 +1,9 @@
+{
+  "name": "agent-attack-preflight",
+  "version": "0.1.0",
+  "description": "Audits code, published artifacts, cloud config and logs you own for the gaps autonomous AI attack agents hunt: leaked keys in git history and packages, SSRF validators that miss encoded IPs or DNS rebinding, exposed demo APIs and unscoped model keys, and rate limits that account rotation defeats.",
+  "author": {
+    "name": "Abdul Rahman P Z"
+  },
+  "repository": "https://github.com/arm-pz/agent-attack-preflight"
+}

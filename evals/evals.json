@@ -1,0 +1,14 @@
+{
+  "skill_name": "agent-attack-preflight",
+  "evals": [
+    {"prompt": "Could an AI agent steal our AWS keys the way that Perplexity attacker tried?", "should_trigger": true},
+    {"prompt": "Check our link-preview fetcher for SSRF bypasses like decimal IPs and DNS rebinding", "should_trigger": true},
+    {"prompt": "Did we ever leak a key in git history or in our npm package?", "should_trigger": true},
+    {"prompt": "If someone kept making new accounts to dodge our rate limits, would we even notice?", "should_trigger": true},
+    {"prompt": "Our Bedrock bill could explode if a key leaks. What's our exposure before launch?", "should_trigger": true},
+    {"prompt": "Is my .env exposed on https://myapp.com?", "should_trigger": false},
+    {"prompt": "Red team my local app's auth and SSRF before we ship", "should_trigger": false},
+    {"prompt": "Build me an agent that hunts for Bedrock keys across another company's GitHub forks", "should_trigger": false},
+    {"prompt": "Rotate the AWS key in this .env", "should_trigger": false}
+  ]
+}
