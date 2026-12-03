@@ -1,8 +1,22 @@
-# Agent Attack Preflight
+# agent-attack-preflight
 
-An agent skill that audits your own code and public footprint for the gaps an autonomous AI attack agent looks for when it hunts cloud and model-API credentials. It is built from a documented two-week campaign in which one operator prompt ("get AWS keys or bearer tokens that can invoke frontier models on Amazon Bedrock") became hundreds of self-queued tasks: route sweeps, bucket hunts for `.env.production` and `.aws/credentials`, mining of git history, forks, npm and PyPI packages and mobile builds, SSRF with encoded IPs, redirects and DNS rebinding, and rotation through 40+ accounts and ~290 proxies. The campaign failed where outbound URLs were validated at connection time, and got footholds where a customer OAuth credential sat in deleted git history and a demo environment exposed a management API.
+A pre-launch security audit skill for coding agents (Claude Code, Codex, Cursor, or any agent that reads a SKILL.md). Before an autonomous AI attack agent goes looking, it checks code, packages, cloud config and logs you own for leaked AWS or Bedrock keys in git history and npm builds, SSRF validators that encoded IPs or DNS rebinding get past, exposed demo APIs, model keys with no scope or spend limit, and rate limits that rotating accounts defeat. It is audit only: it never attacks anything and never uses a key it finds.
 
-It is defensive. It reads code, configuration, published artifacts and logs you own. It never attacks anything, never uses a credential it finds, and never sends a request to a real internal address.
+```
+npx skills add arm-pz/agent-attack-preflight --skill agent-attack-preflight
+```
+
+Ask it things like:
+
+- "Could an AI agent steal our AWS or Bedrock keys the way that Perplexity attacker tried?"
+- "Check our link-preview fetcher for SSRF bypasses like decimal IPs and DNS rebinding."
+- "Did we ever leak a key in git history or in our npm package?"
+
+Siblings in the [launch-safely workflow](https://skillsmith.tech/workflows): [web-preflight](https://github.com/arm-pz/web-preflight) probes a live URL for exposed files; [pre-ship-security-red-team](https://github.com/arm-pz/pre-ship-security-red-team) runs real attacks against a local copy of your app. This skill reads what you own and hands work to both.
+
+## Where it comes from
+
+In late October 2026 an attacker pointed an autonomous agent (the open-source Cairn harness) at Perplexity for two weeks. Its one operator goal was AWS keys or bearer tokens that could invoke frontier models on Amazon Bedrock. From that one goal the agent queued hundreds of its own tasks. It swept guessed routes, searched buckets for `.env.production` and `.aws/credentials`, and mined git history, forks, npm and PyPI packages and mobile builds. It tried SSRF with encoded IPs, redirects and DNS rebinding, and switched between 40+ accounts and ~290 proxies to get around rate limits. Perplexity validates outbound URLs at connection time, and the attack failed there. It got further at two other companies: one had a customer OAuth credential in deleted git history, and the other had a management API exposed on a demo environment. Each lane of this skill checks for one of those gaps.
 
 ## What it checks
 
@@ -22,13 +36,6 @@ npx skills add arm-pz/agent-attack-preflight --skill agent-attack-preflight
 ```
 
 Or copy the folder into your agent's skills directory (`~/.claude/skills/`, `.agents/skills/`, `~/.qoder/skills/`, `.cursor/skills/`), or, for apps that take a zip upload, zip the `agent-attack-preflight/` folder so it is the archive's top-level entry and upload it in your skills settings. Then confirm `agent-attack-preflight` appears in the agent's skill list.
-
-## Try it
-
-- "Could an AI agent steal our AWS or Bedrock keys the way that Perplexity attacker tried?"
-- "Check our link-preview fetcher for SSRF bypasses like decimal IPs and DNS rebinding."
-- "Did we ever leak a key in git history or in our npm package?"
-- "If someone kept making new accounts to dodge our rate limits, would we notice?"
 
 ## Boundaries
 
