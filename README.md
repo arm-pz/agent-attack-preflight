@@ -18,6 +18,8 @@ Siblings in the [launch-safely workflow](https://skillsmith.tech/workflows): [we
 
 In late October 2026 an attacker pointed an autonomous agent (the open-source Cairn harness) at Perplexity for two weeks. Its one operator goal was AWS keys or bearer tokens that could invoke frontier models on Amazon Bedrock. From that one goal the agent queued hundreds of its own tasks. It swept guessed routes, searched buckets for `.env.production` and `.aws/credentials`, and mined git history, forks, npm and PyPI packages and mobile builds. It tried SSRF with encoded IPs, redirects and DNS rebinding, and switched between 40+ accounts and ~290 proxies to get around rate limits. Perplexity validates outbound URLs at connection time, and the attack failed there. It got further at two other companies: one had a customer OAuth credential in deleted git history, and the other had a management API exposed on a demo environment. Each lane of this skill checks for one of those gaps.
 
+Source: [Aravind Srinivas's thread on the attack](https://x.com/AravSrinivas/status/2128185898470908147), 2 December 2026. The numbers above are as reported there.
+
 ## What it checks
 
 | Lane | Question |
