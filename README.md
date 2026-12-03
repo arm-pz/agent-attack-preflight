@@ -21,7 +21,7 @@ Each lane gets `PASS`, `PASS WITH FIXES`, `BLOCK` or `INCONCLUSIVE`, with an ove
 npx skills add arm-pz/agent-attack-preflight --skill agent-attack-preflight
 ```
 
-Or copy the folder into your agent's skills directory (`~/.claude/skills/`, `.agents/skills/`, `~/.qoder/skills/`, `.cursor/skills/`), or upload `agent-attack-preflight.zip` from the release in your skills settings. Then confirm `agent-attack-preflight` appears in the agent's skill list.
+Or copy the folder into your agent's skills directory (`~/.claude/skills/`, `.agents/skills/`, `~/.qoder/skills/`, `.cursor/skills/`), or, for apps that take a zip upload, zip the `agent-attack-preflight/` folder so it is the archive's top-level entry and upload it in your skills settings. Then confirm `agent-attack-preflight` appears in the agent's skill list.
 
 ## Try it
 
